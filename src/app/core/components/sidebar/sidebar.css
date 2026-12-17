@@ -1,0 +1,130 @@
+.sidebar {
+  width: 252px;
+  min-width: 252px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 26px 16px 18px;
+  color: #d7d6e8;
+  background: #17162b;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 8px 30px;
+}
+
+.brand-logo {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: linear-gradient(145deg, #8474f0, #5645c3);
+  border-radius: 12px;
+  font-size: 23px;
+  font-weight: 750;
+}
+
+.brand-text h2 {
+  margin: 0;
+  color: #fff;
+  font-size: 16px;
+  letter-spacing: .01em;
+}
+
+.brand-text span {
+  display: block;
+  margin-top: 4px;
+  color: #9290ad;
+  font-size: 9px;
+  letter-spacing: .12em;
+}
+
+.menu-nav {
+  flex: 1;
+}
+
+.menu-section {
+  margin-bottom: 14px;
+}
+
+.section-title {
+  display: block;
+  padding: 0 11px 6px;
+  color: #85839f;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .1em;
+}
+
+.menu-item {
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 11px;
+  color: #aaa9be;
+  border-radius: 8px;
+  font-size: 13px;
+  text-decoration: none;
+  transition: background .15s ease, color .15s ease;
+}
+
+.menu-item:hover,
+.menu-item.active {
+  color: #fff;
+  background: #2d2a4b;
+}
+
+.menu-item.active {
+  box-shadow: inset 3px 0 #8e7dff;
+}
+
+.sidebar-footer {
+  padding: 15px 12px;
+  border: 1px solid #34324c;
+  border-radius: 10px;
+}
+
+.sidebar-footer strong {
+  display: block;
+  color: #e6e4f3;
+  font-size: 11px;
+}
+
+.sidebar-footer span {
+  display: block;
+  margin-top: 5px;
+  color: #9391ac;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+@media (max-width: 760px) {
+  .sidebar {
+    width: 70px;
+    min-width: 70px;
+    align-items: center;
+    padding: 20px 8px;
+  }
+
+  .brand {
+    padding: 0 0 28px;
+  }
+
+  .brand-text,
+  .section-title,
+  .menu-item span,
+  .sidebar-footer {
+    display: none;
+  }
+
+  .menu-item {
+    width: 48px;
+    justify-content: center;
+    padding: 0;
+  }
+}

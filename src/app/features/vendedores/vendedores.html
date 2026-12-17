@@ -1,0 +1,34 @@
+<section class="vmt-page" aria-label="Vendedores">
+  <h1 class="vmt-page-title">Vendedores</h1>
+
+  @if (vendedores$ | async; as vendedores) {
+    <div class="vmt-toolbar">
+      <label class="vmt-search">
+        <span aria-hidden="true">⌕</span>
+        <input
+          type="search"
+          aria-label="Buscar vendedor"
+          placeholder="Buscar vendedor por nombre"
+          [value]="terminoBusqueda"
+          (input)="actualizarBusqueda($event)"
+        />
+      </label>
+      <div class="vmt-toolbar-end">
+        <span>
+          <strong>{{ vendedores.length }}</strong>
+          {{ vendedores.length === 1 ? 'vendedor' : 'vendedores' }} en equipo
+        </span>
+      </div>
+    </div>
+
+    <div class="vmt-grid">
+      @for (vendedor of filtrar(vendedores); track vendedor.id) {
+        <app-vendedores-card [vendedor]="vendedor" />
+      } @empty {
+        <p>No se encontraron vendedores.</p>
+      }
+    </div>
+  } @else {
+    <p>Cargando vendedores...</p>
+  }
+</section>

@@ -1,0 +1,173 @@
+.vmt-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 24px;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: #1e293b;
+}
+
+.vmt-page-title {
+  margin: 0 0 24px;
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+/* Barra de herramientas */
+.vmt-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+  padding: 16px 20px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  flex-wrap: wrap;
+}
+
+.vmt-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 260px;
+  max-width: 380px;
+  padding: 8px 12px;
+  background: #fff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+}
+
+.vmt-search span {
+  color: #64748b;
+}
+
+.vmt-search input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 0.95rem;
+  color: #1e293b;
+}
+
+.vmt-toolbar-end {
+  margin-left: auto;
+  font-size: 0.95rem;
+  color: #475569;
+}
+
+.vmt-toolbar-end strong {
+  color: #0f172a;
+}
+
+.vmt-dot {
+  margin: 0 6px;
+  color: #94a3b8;
+}
+
+/* Tabla */
+.vmt-table-wrap {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  overflow-x: auto;
+}
+
+.vmt-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.vmt-table thead {
+  background: #f8fafc;
+}
+
+.vmt-table th,
+.vmt-table td {
+  padding: 14px 20px;
+  border-bottom: 1px solid #e2e8f0;
+  vertical-align: middle;
+}
+
+.vmt-table th {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #475569;
+}
+
+.vmt-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.vmt-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.vmt-person-name {
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.vmt-email {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.9rem;
+  color: #334155;
+}
+
+.vmt-status-cell {
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Fila inactiva */
+.vmt-is-inactive td,
+.vmt-is-inactive .vmt-person-name,
+.vmt-is-inactive .vmt-email {
+  color: #94a3b8;
+}
+
+/* Badges */
+.vmt-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.vmt-badge--active {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.vmt-badge--inactive {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .vmt-page {
+    padding: 20px 16px;
+  }
+
+  .vmt-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .vmt-search {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .vmt-toolbar-end {
+    margin-left: 0;
+  }
+}

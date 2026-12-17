@@ -1,0 +1,29 @@
+<article class="vmt-seller-card" [class.vmt-is-inactive]="!vendedor().active">
+  <header class="vmt-seller-header">
+    <div class="vmt-avatar" aria-hidden="true">{{ iniciales }}</div>
+
+    <div class="vmt-seller-info">
+      <h2>{{ vendedor().name }}</h2>
+    </div>
+
+    <span
+      class="vmt-badge"
+      [class.vmt-badge--active]="vendedor().active"
+      [class.vmt-badge--inactive]="!vendedor().active"
+    >
+      <span aria-hidden="true">{{ vendedor().active ? '✓' : 'Ⅱ' }}</span>
+      {{ vendedor().active ? 'Activo' : 'Inactivo' }}
+    </span>
+  </header>
+
+  <div class="vmt-seller-contact">
+    <div class="vmt-contact-row">
+      <span aria-hidden="true">✉</span>
+      <span class="vmt-email">{{ vendedor().email }}</span>
+    </div>
+    <div class="vmt-contact-row">
+      <span aria-hidden="true">✆</span>
+      <span>{{ vendedor().phone }}</span>
+    </div>
+  </div>
+</article>

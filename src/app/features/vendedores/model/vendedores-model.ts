@@ -1,0 +1,7 @@
+export interface Vendedor {
+  id: number;
+  name: string;
+  email: string;
+  phone: string;
+  active: boolean;
+}

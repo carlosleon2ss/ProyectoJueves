@@ -1,0 +1,64 @@
+<section class="vmt-page" aria-label="Clientes">
+  <h1 class="vmt-page-title">Clientes</h1>
+
+  @if (clientes$ | async; as clientes) {
+    <div class="vmt-toolbar">
+      <label class="vmt-search">
+        <span aria-hidden="true">⌕</span>
+        <input
+          type="search"
+          aria-label="Buscar cliente por nombre"
+          placeholder="Buscar cliente por nombre"
+          [value]="terminoBusqueda"
+          (input)="actualizarBusqueda($event)"
+        />
+      </label>
+      <div class="vmt-toolbar-end">
+        <span>
+          <strong>{{ contarActivos(clientes) }}</strong> activos
+          <span class="vmt-dot">·</span>
+          <strong>{{ contarInactivos(clientes) }}</strong>
+          {{ contarInactivos(clientes) === 1 ? 'inactivo' : 'inactivos' }}
+        </span>
+      </div>
+    </div>
+
+    <div class="vmt-table-wrap">
+      <table class="vmt-table">
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Correo electrónico</th>
+            <th>Teléfono</th>
+            <th class="vmt-status-cell">Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (cliente of filtrar(clientes); track cliente.id) {
+            <tr [class.vmt-is-inactive]="!cliente.active">
+              <td class="vmt-person-name">{{ cliente.name }}</td>
+              <td class="vmt-email">{{ cliente.email }}</td>
+              <td>{{ cliente.phone }}</td>
+              <td class="vmt-status-cell">
+                <span
+                  class="vmt-badge"
+                  [class.vmt-badge--active]="cliente.active"
+                  [class.vmt-badge--inactive]="!cliente.active"
+                >
+                  <span aria-hidden="true">{{ cliente.active ? '✓' : 'Ⅱ' }}</span>
+                  {{ cliente.active ? 'Activo' : 'Inactivo' }}
+                </span>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="4">No se encontraron clientes.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  } @else {
+    <p>Cargando clientes...</p>
+  }
+</section>

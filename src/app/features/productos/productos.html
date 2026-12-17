@@ -1,0 +1,31 @@
+<section class="vmt-page" aria-label="Productos">
+  <h1 class="vmt-page-title">Productos</h1>
+
+  <div class="vmt-toolbar">
+    <label class="vmt-search">
+      <span aria-hidden="true">⌕</span>
+      <input
+  type="search"
+  aria-label="Buscar producto"
+  placeholder="Buscar producto"
+  [value]="terminoBusqueda"
+  (input)="actualizarBusqueda($event)"
+>
+    </label>
+    <div class="vmt-toolbar-end">
+      <button type="button" class="vmt-primary">+ Nuevo producto</button>
+    </div>
+  </div>
+
+  @if (productos$ | async; as productos) {
+    <div class="vmt-grid">
+      @for (producto of filtrar(productos); track producto.id) {
+        <app-product-card [producto]="producto" />
+      } @empty {
+        <p>No hay productos para mostrar.</p>
+      }
+    </div>
+  } @else {
+    <p>Cargando productos...</p>
+  }
+</section>
